@@ -29,6 +29,7 @@ h2{@apply text-2xl font-bold text-g dark:text-au text-center mb-6 after:block af
   <div class="max-w-5xl mx-auto px-3 py-2 flex items-center gap-2">
     <img id="navLogo" class="w-12 h-12 rounded-full shrink-0" alt="logo">
     <b class="flex-1 min-w-0 text-sm leading-tight text-g dark:text-au" data-v="associationName"></b>
+    <a id="navAlumni" href="#alumni" class="shrink-0 bg-au text-g font-bold rounded-full px-3 py-1 text-xs sm:text-sm" data-t="successT"></a>
     <button id="lang" class="border border-au rounded px-1 text-xs shrink-0">BN | EN</button>
     <button id="dark" aria-label="Dark mode">🌙</button>
     <button id="menuBtn" aria-label="Menu" class="text-3xl">☰</button>
@@ -71,7 +72,7 @@ h2{@apply text-2xl font-bold text-g dark:text-au text-center mb-6 after:block af
 <section id="donate" class="sec"><h2 data-t="donateT"></h2><div id="cats" class="grd"></div><div id="pay" class="text-center my-5 space-y-2"></div><p class="text-center"><button id="helpBtn" class="btn" data-t="help"></button></p></section>
 <section id="givers" class="sec"><h2 data-t="giversT"></h2><div id="totals" class="text-center mb-4"></div><div id="givers-list" class="grd"></div></section>
 <section id="donors" class="sec"><h2 data-t="donors"></h2><input id="search" class="inp mb-4" data-ph="search"><div id="donorBox" class="grd"></div><p class="text-center mt-4"><button id="giveBtn" class="btn" data-t="give"></button></p></section>
-<section class="sec"><h2 data-t="successT"></h2><div id="success" class="grd"></div></section>
+<section class="sec"><h2 data-t="successT"></h2><div id="success" class="grd"></div><p class="text-center mt-5"><a id="allAlumni" class="btn" href="#alumni"></a></p></section>
 <section class="sec"><h2 data-t="galleryT"></h2><div id="gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></section>
 
 <section class="sec !max-w-2xl"><h2 data-t="faqT"></h2><div id="faq" class="space-y-3"></div></section>
@@ -103,7 +104,7 @@ h2{@apply text-2xl font-bold text-g dark:text-au text-center mb-6 after:block af
 const D=siteData, $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 // localStorage নিরাপদভাবে পড়া/লেখা
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}}, set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-let lang=get('lang')||'bn', posts={notices:[],articles:[]};
+let lang=get('lang')||'bn', posts={notices:[],articles:[],alumni:[]};
 const t=k=>D.translations[lang][k], v=k=>t(k)??D[k];
 // ইংরেজিতে বাংলা সংখ্যা ও "ব্যাচ" বদলানো
 const loc=s=>lang=='en'?String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace('ব্যাচ','Batch'):s;
@@ -142,12 +143,32 @@ function renderPosts(){
       ${type=='articles'?`<small>${p.author||''}</small><p class="line-clamp-2 my-2">${p.body.replace(/[#*>_`]/g,'')}</p>`:''}
       <button class="btn mt-2">${t('read')}</button></article>`}).join('')||`<p>${t('empty')}</p>`;
   }
+  // সফল যারা: প্রথম পাতায় ৩ জন
+  $('#success').innerHTML=posts.alumni.slice(0,3).map(person).join('');
   route();
 }
+// ছবি, নাম, ব্যাচ, পেশা, ঠিকানা
+function info(a){
+  return `${img(a.image,'w-48 h-48 rounded-2xl border-4 border-au mx-auto mb-3')}<h3 class="text-2xl font-bold">${a.name||''}</h3>
+  <p>${lang=='bn'?'ব্যাচ / পাশের সাল':'Batch'}: ${loc(a.batch||'')}</p><p>${lang=='bn'?'বর্তমান পেশা':'Profession'}: ${a.profession||''}</p><p>${lang=='bn'?'ঠিকানা':'Address'}: ${a.address||''}</p>`;
+}
+function person(a){return `<a href="#alumni-${a.id||1}" class="card block text-center">${info(a)}<span class="btn mt-3">${t('read')}</span></a>`}
 /* ---- আর্টিকেলের আলাদা পেজ: ঠিকানা হয় #article-1 ---- */
 function route(){
   const m=location.hash.match(/^#article-(\d+)$/), p=m&&posts.articles.find((a,i)=>(a.id||i+1)==m[1]), page=$('#page');
   page.classList.toggle('hidden',!p); document.body.style.overflow=p?'hidden':'';
+  // "সফল যারা": #alumni = সবার তালিকা, #alumni-1 = একজনের গল্প
+  const am=location.hash.match(/^#alumni(?:-(\d+))?$/);
+  if(am){
+    const one=am[1]&&posts.alumni.find(a=>(a.id||1)==am[1]);
+    page.classList.remove('hidden'); document.body.style.overflow='hidden';
+    page.innerHTML=`<div class="sticky top-0 bg-g text-white border-b-2 border-au px-4 py-3"><a href="#${one?'alumni':'home'}" class="font-bold">← ${one?t('successT'):t('home')}</a></div>
+    <div class="max-w-2xl mx-auto px-4 py-8">${one?`<div class="text-center">${info(one)}</div>
+    <p class="text-center text-au font-bold border-y border-au/40 py-2 my-5">${lang=='bn'?'লিখেছেন':'Written by'}: ${one.writer||''}</p>
+    <div class="leading-8 [&_p]:my-4 [&_h2]:mt-6">${marked.parse(one.body)}</div>`
+    :`<h2>${t('successT')}</h2><div class="grid gap-5">${posts.alumni.map(person).join('')||`<p>${t('empty')}</p>`}</div>`}</div>`;
+    page.scrollTop=0; return;
+  }
   if(!p)return;
   page.innerHTML=`<div class="sticky top-0 bg-g text-white border-b-2 border-au px-4 py-3"><a href="#articles" class="font-bold">← ${lang=='bn'?'সব আর্টিকেল':'All articles'}</a></div>
   <article class="max-w-2xl mx-auto px-4 py-8 leading-8 [&_p]:my-4">${p.image?`<img src="${p.image}" class="w-full rounded-xl mb-5" onerror="this.remove()" alt="">`:''}
@@ -194,7 +215,7 @@ function render(){
   const com=['president','secretary'].filter(k=>D[k+'Name']).map(k=>`<div class="card inline-block m-2"><b>${D[k+'Name']}</b><p>${t(k)}</p></div>`).join('');
   $('#committee').innerHTML=(com?com:`<p>${t('noCommittee')}</p>`)+`<p class="mt-4">${btn(D.whatsappLink,t('wa'))}</p>`;
   $('#pay').innerHTML=['bKash','nagad'].map(k=>`<p>${t(k.toLowerCase())}: <b>${D[k]||t('soon')}</b> ${D[k]?`<button class="btn" onclick="navigator.clipboard.writeText('${D[k]}').then(()=>this.textContent=t('copied'))">${t('copy')}</button>`:''}</p>`).join('');
-  $('#success').innerHTML=D.successfulAlumni.map(a=>`<div class="card text-center">${img(a.image,'w-24 h-24 rounded-full mx-auto mb-3')}<b>${a.name}</b><p>${loc(a.batch)} | ${a.profession}</p><p class="line-clamp-2 text-sm">${a.story}</p></div>`).join('');
+  $('#allAlumni').textContent=lang=='bn'?'সবার গল্প পড়ুন':'Read all stories';
   $('#contactBox').innerHTML=`<p>${v('madrasaAddress')}</p><p>WhatsApp: <a href="${D.whatsappLink}">${D.whatsapp}</a></p><p>${t('call')}: <a href="tel:${D.phone}">${D.phone}</a></p>${D.email?`<p><a href="mailto:${D.email}">${D.email}</a></p>`:''}<p>${btn(D.facebook,'Facebook')} ${btn(D.youtube,'YouTube')}</p>`;
   $('#progs').innerHTML=D.programs.map((p,i)=>`<div class="card !p-0 overflow-hidden shrink-0 snap-start w-[82%] sm:w-80">${img(p.image,'h-44')}<div class="p-4"><h3 class="font-bold text-lg">${p[lang][0]}</h3><p class="mb-3">${p[lang][1]}</p><button class="btn" onclick="preview(${i})">${t('more')}</button></div></div>`).join('');
   // অনুদানদাতা ও মোট হিসাব (data.js থেকে)
@@ -232,7 +253,7 @@ $('#splashLogo').src=D.logo; setTimeout(()=>{const s=$('#splash');if(s){s.style.
 $('#fab').href=D.whatsappLink;
 $('#share').onclick=()=>navigator.share?navigator.share({title:v('associationName'),url:location.href}).catch(()=>{}):wa(v('associationName')+' '+location.href);
 theme(get('dark')=='1'); render(); setInterval(tick,1000);
-load('notices','notice'); load('articles','article');
+load('notices','notice'); load('articles','article'); load('alumni','alumni');
 </script>
 </body>
 </html>
