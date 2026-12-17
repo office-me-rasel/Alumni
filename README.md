@@ -44,3 +44,10 @@
 - টাকা হাতে পাওয়ার পরই তালিকায় যোগ করুন
 
 আপলোড: GitHub এ `data.js` খুলে ✏️ চাপুন, লাইন যোগ করে Commit করুন। Vercel নিজে আপডেট করবে।
+
+## সফল যারা
+1. `alumni/alumni-1.md` কপি করে পরের নম্বর দিন: `alumni-2.md`। মাঝে কোনো নম্বর বদলালে তার লিংকও বদলাবে।
+2. উপরে `name, batch, profession, address, writer, image` লিখুন, নিচে বিস্তারিত গল্প।
+3. ছবি `images` ফোল্ডারে রেখে লিখুন `image: images/rahim.jpg`।
+
+সর্বোচ্চ ৩০ জন। এখন আর `data.js` এর `successfulAlumni` ব্যবহার হয় না।
