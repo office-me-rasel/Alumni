@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<!-- শেয়ার প্রিভিউ: YOUR-SITE এর জায়গায় সাইটের ঠিকানা বসান -->
+<meta property="og:type" content="website"><meta property="og:title" content="বড়দৈল মাদ্রাসা অ্যালামনাই অ্যাসোসিয়েশন"><meta property="og:description" content="শেকড়ে ফিরি, একসাথে গড়ি"><meta property="og:image" content="https://YOUR-SITE/images/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বড়দৈল ইসলামিয়া দাখিল মাদ্রাসা অ্যালামনাই অ্যাসোসিয়েশন</title>
+<meta name="claude:search" content="Bilingual alumni association website for Baradoil Islamia Dakhil Madrasa, with notices, articles, batch groups, blood donors, event countdown and prayer times.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{g:'#0B3D2E',au:'#C9A227'}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+body{font-family:'Hind Siliguri',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+.sec{@apply max-w-5xl mx-auto px-4 py-12}
+h2{@apply text-2xl font-bold text-g dark:text-au text-center mb-6 after:block after:w-16 after:h-1 after:bg-au after:mx-auto after:mt-2}
+.grd{@apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3}
+.card{@apply border border-au/40 rounded-t-3xl rounded-b-lg p-5 bg-white dark:bg-white/5}
+.btn{@apply inline-block bg-au text-g font-bold rounded-full px-5 py-2}
+.inp{@apply w-full border border-au/50 rounded-lg p-3 bg-transparent}
+.stylish{font-family:Galada,"Hind Siliguri",cursive;line-height:1.5;background:linear-gradient(180deg,#fff3b0,#C9A227 60%,#f5d76e);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body class="bg-white text-gray-800 dark:bg-[#071f18] dark:text-gray-100">
+<div id="splash" class="fixed inset-0 z-50 bg-g text-white flex flex-col items-center justify-center text-center p-6 transition-opacity duration-700" onclick="this.remove()">
+  <img id="splashLogo" class="w-40 h-40 rounded-full border-4 border-au animate-pulse" alt="logo"><h2 class="!text-white mt-5" data-v="associationName"></h2><p class="text-au text-lg" data-v="slogan"></p>
+</div>
+<nav class="sticky top-0 z-20 bg-white dark:bg-g border-b border-au/40">
+  <div class="max-w-5xl mx-auto px-3 py-2 flex items-center gap-2">
+    <img id="navLogo" class="w-12 h-12 rounded-full shrink-0" alt="logo">
+    <b class="flex-1 min-w-0 text-sm leading-tight text-g dark:text-au" data-v="associationName"></b>
+    <button id="lang" class="border border-au rounded px-1 text-xs shrink-0">BN | EN</button>
+    <button id="dark" aria-label="Dark mode">🌙</button>
+    <button id="menuBtn" aria-label="Menu" class="text-3xl">☰</button>
+  </div>
+</nav>
+<div id="menu" class="hidden fixed inset-y-0 left-0 z-40 w-[85%] max-w-sm overflow-auto p-6 bg-white dark:bg-g shadow-[0_0_0_100vmax_rgba(0,0,0,.5)]"></div>
+
+<header id="home" class="bg-g text-white bg-cover bg-center">
+  <div class="max-w-5xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-2 items-center">
+    <div class="text-center">
+      <img id="heroLogo" class="w-52 h-52 sm:w-64 sm:h-64 block mx-auto mb-5 rounded-full border-4 border-au ring-4 ring-au/30 shadow-[0_0_45px_rgba(201,162,39,.55)]" alt="logo">
+      <h1 class="text-2xl sm:text-3xl font-bold leading-snug" data-v="associationName"></h1>
+      <p class="text-au text-xl mt-2" data-v="slogan"></p><p class="mt-3" data-t="heroP"></p>
+      <p id="badge" class="inline-block border border-au rounded-full px-4 py-1 mt-4 text-sm"></p>
+      <div class="mt-5 grid gap-3 max-w-sm mx-auto"><a href="#join" class="btn text-center" data-t="join"></a><a href="#about" class="btn text-center !bg-transparent !text-white border border-au" data-t="learn"></a></div>
+    </div>
+    <form data-title="formT" class="rounded-3xl p-6 space-y-3 bg-emerald-50 text-g shadow-2xl">
+      <h2 class="!text-g" data-t="formT"></h2>
+      <select id="fund" class="inp" data-ph="fund"></select>
+      <input class="inp" required data-ph="name"><input class="inp" required type="tel" data-ph="mobile"><input class="inp" required type="number" min="1" data-ph="amount">
+      <button class="btn w-full" data-t="donateNow"></button>
+    </form>
+  </div>
+</header>
+
+<section id="event" class="bg-g/5 dark:bg-white/5"><div class="sec text-center">
+  <h2 data-v="eventTitle"></h2><p id="evInfo"></p>
+  <div id="count" class="grid grid-cols-4 gap-2 max-w-md mx-auto my-5"></div>
+  <button id="evBtn" class="btn" data-t="join_ev"></button>
+</div></section>
+<section id="about" class="sec"><h2 data-t="aboutT"></h2><p class="max-w-2xl mx-auto leading-8" data-t="aboutP"></p></section>
+<section id="goals" class="sec"><h2 data-t="goalsT"></h2><div id="goalBox" class="grid gap-4 sm:grid-cols-2"></div></section>
+<section class="sec"><h2 data-t="programsT"></h2><div id="progs" class="flex gap-4 overflow-x-auto snap-x pb-3"></div></section>
+<section id="video" class="sec hidden"><h2 data-t="videoT"></h2><div id="vd" class="max-w-2xl mx-auto aspect-video"></div></section>
+<section id="prayer" class="sec !max-w-md"><h2 data-t="prayerT"></h2><p id="next" class="text-center mb-3 font-bold"></p><table class="w-full"><tbody id="pray"></tbody></table></section>
+<section id="notices" class="sec"><h2 data-t="notices"></h2><div id="noticeBox" class="grd"></div></section>
+<section id="articles" class="sec"><h2 data-t="articles"></h2><div id="articleBox" class="grd"></div></section>
+<section id="batches" class="sec"><h2 data-t="batches"></h2><div id="batchBox" class="grd"></div></section>
+<section class="sec"><h2 data-t="committeeT"></h2><div id="committee" class="text-center"></div></section>
+<section id="donate" class="sec"><h2 data-t="donateT"></h2><div id="cats" class="grd"></div><div id="pay" class="text-center my-5 space-y-2"></div><p class="text-center"><button id="helpBtn" class="btn" data-t="help"></button></p></section>
+<section id="givers" class="sec"><h2 data-t="giversT"></h2><div id="totals" class="text-center mb-4"></div><div id="givers-list" class="grd"></div></section>
+<section id="donors" class="sec"><h2 data-t="donors"></h2><input id="search" class="inp mb-4" data-ph="search"><div id="donorBox" class="grd"></div><p class="text-center mt-4"><button id="giveBtn" class="btn" data-t="give"></button></p></section>
+<section class="sec"><h2 data-t="successT"></h2><div id="success" class="grd"></div></section>
+<section class="sec"><h2 data-t="galleryT"></h2><div id="gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></section>
+
+<section class="sec !max-w-2xl"><h2 data-t="faqT"></h2><div id="faq" class="space-y-3"></div></section>
+
+<section id="join" class="sec !max-w-md"><h2 data-t="join"></h2>
+  <p class="text-center mb-4"><a id="gform" class="btn" target="_blank" data-t="gform"></a></p><p class="text-center mb-3" data-t="waForm"></p>
+  <form class="space-y-3" data-title="join">
+    <input class="inp" required data-ph="name"><input class="inp" required data-ph="batch"><input class="inp" required type="tel" data-ph="mobile"><input class="inp" required data-ph="job">
+    <button class="btn w-full" data-t="send"></button>
+  </form>
+</section>
+<section id="feedback" class="sec !max-w-md"><h2 data-t="feedbackT"></h2>
+  <form class="space-y-3" data-title="feedbackT">
+    <input class="inp" required data-ph="name"><input class="inp" data-ph="batchOpt"><textarea class="inp" rows="4" required data-ph="opinion"></textarea>
+    <button class="btn w-full" data-t="send"></button><p class="text-center text-sm" data-t="important"></p>
+  </form>
+</section>
+<section id="contact" class="sec text-center"><h2 data-t="contact"></h2><div id="contactBox" class="space-y-2"></div></section>
+<footer class="bg-g text-white text-center text-sm p-6 border-t-2 border-au">© <span data-v="associationEstablished"></span> <span data-v="associationName"></span><br><span class="text-au" data-v="slogan"></span></footer>
+
+<div class="fixed right-4 bottom-4 z-30 grid gap-3"><button id="share" class="w-12 h-12 rounded-full bg-au shadow-lg text-xl" aria-label="Share">🔗</button><a id="fab" target="_blank" class="w-12 h-12 rounded-full bg-green-600 shadow-lg grid place-items-center text-xl" aria-label="WhatsApp">💬</a></div>
+<dialog id="modal" class="w-[92%] max-w-2xl rounded-xl p-5 bg-white text-gray-800 dark:bg-g dark:text-white backdrop:bg-black/70"><button onclick="modal.close()" class="float-right text-2xl">✕</button><div id="body" class="leading-8 [&_h2]:text-left [&_img]:rounded"></div></dialog>
+
+<div id="page" class="hidden fixed inset-0 z-40 overflow-auto bg-white text-gray-800 dark:bg-[#071f18] dark:text-gray-100"></div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+const D=siteData, $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+// localStorage নিরাপদভাবে পড়া/লেখা
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}}, set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let lang=get('lang')||'bn', posts={notices:[],articles:[]};
+const t=k=>D.translations[lang][k], v=k=>t(k)??D[k];
+// ইংরেজিতে বাংলা সংখ্যা ও "ব্যাচ" বদলানো
+const loc=s=>lang=='en'?String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace('ব্যাচ','Batch'):s;
+const num=n=>n.toLocaleString(lang=='bn'?'bn-BD':'en-US',{minimumIntegerDigits:2,useGrouping:false});
+const wa=msg=>window.open(D.whatsappLink+'?text='+encodeURIComponent(msg),'_blank');
+const btn=(href,text)=>`<a class="btn" target="_blank" href="${href}">${text}</a>`;
+// ছবি না থাকলে সবুজ-সোনালি placeholder
+const img=(src,c)=>`<div class="${c} bg-gradient-to-br from-g to-au overflow-hidden">${src?`<img src="${src}" class="w-full h-full object-cover" loading="lazy" onerror="this.remove()" alt="">`:''}</div>`;
+const fmtDate=d=>new Date(d).toLocaleDateString(lang=='bn'?'bn-BD':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+const evTime=new Date(D.eventDate+'+06:00'); // বাংলাদেশ সময়
+
+/* ---- .md লোড: article-1.md, article-2.md ... নিজে খুঁজে নেয় (সর্বোচ্চ ৩০) ---- */
+async function load(folder,prefix){
+  const all=await Promise.all(Array.from({length:30},async(_,i)=>{
+    try{
+      const r=await fetch(`${folder}/${prefix}-${i+1}.md`,{cache:'no-cache'});
+      if(!r.ok)return null;
+      const txt=(await r.text()).replace(/\r/g,''), m=txt.match(/^\uFEFF?---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+      if(!m)return null;
+      const meta={body:m[2]};
+      m[1].split('\n').forEach(l=>{const p=l.indexOf(':');if(p>0)meta[l.slice(0,p).trim()]=l.slice(p+1).trim().replace(/^["']|["']$/g,'')});
+      meta.id=i+1; return meta;
+    }catch{return null}
+  }));
+  const found=all.filter(Boolean); posts[folder]=(found.length?found:(window.sample?.[folder]||[])).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  renderPosts();
+}
+function renderPosts(){
+  for(const [type,box] of [['notices','#noticeBox'],['articles','#articleBox']]){
+    $(box).innerHTML=posts[type].map((p,i)=>{
+      const age=(Date.now()-new Date(p.date))/864e5; // ১৫ দিন পর্যন্ত NEW
+      return `<article class="card cursor-pointer" onclick="openPost('${type}',${i})">
+      ${type=='articles'?img(p.image,'h-40 rounded mb-3'):''}
+      <small>${fmtDate(p.date)}</small> ${type=='notices'&&age<15?'<span class="bg-red-600 text-white text-xs px-2 rounded">NEW</span>':''}
+      <h3 class="font-bold text-lg">${p.title}</h3>
+      ${type=='articles'?`<small>${p.author||''}</small><p class="line-clamp-2 my-2">${p.body.replace(/[#*>_`]/g,'')}</p>`:''}
+      <button class="btn mt-2">${t('read')}</button></article>`}).join('')||`<p>${t('empty')}</p>`;
+  }
+  route();
+}
+/* ---- আর্টিকেলের আলাদা পেজ: ঠিকানা হয় #article-1 ---- */
+function route(){
+  const m=location.hash.match(/^#article-(\d+)$/), p=m&&posts.articles.find((a,i)=>(a.id||i+1)==m[1]), page=$('#page');
+  page.classList.toggle('hidden',!p); document.body.style.overflow=p?'hidden':'';
+  if(!p)return;
+  page.innerHTML=`<div class="sticky top-0 bg-g text-white border-b-2 border-au px-4 py-3"><a href="#articles" class="font-bold">← ${lang=='bn'?'সব আর্টিকেল':'All articles'}</a></div>
+  <article class="max-w-2xl mx-auto px-4 py-8 leading-8 [&_p]:my-4">${p.image?`<img src="${p.image}" class="w-full rounded-xl mb-5" onerror="this.remove()" alt="">`:''}
+  <h1 class="text-3xl font-bold leading-snug text-g dark:text-au">${p.title}</h1><p class="text-sm border-b border-au/40 pb-3">${p.author||''} | ${fmtDate(p.date)}</p>${marked.parse(p.body)}</article>`;
+  page.scrollTop=0;
+}
+window.addEventListener('hashchange',route);
+function openPost(type,i){
+  const p=posts[type][i];
+  if(type=='articles'){location.hash='article-'+(p.id||i+1);return}
+  $('#body').innerHTML=`${p.image?`<img src="${p.image}" onerror="this.remove()" alt="">`:''}<h3 class="text-xl font-bold">${p.title}</h3><small>${p.author||''} | ${fmtDate(p.date)}</small>`+marked.parse(p.body);
+  $('#modal').showModal();
+}
+function donors(){
+  const q=$('#search').value.trim().toUpperCase().replace(/\s/g,'');
+  $('#donorBox').innerHTML=D.bloodDonors.filter(d=>!q||d.blood.toUpperCase().startsWith(q)).map(d=>`<div class="card"><span class="float-right bg-red-600 text-white font-bold rounded-full px-3 py-1">${d.blood}</span><b>${d.name}</b><p class="mb-3">${loc(d.batch)}</p>${btn('tel:'+d.phone,t('call'))} ${btn('https://wa.me/88'+d.phone.replace(/\D/g,'').replace(/^88/,''),'WhatsApp')}</div>`).join('')||`<p>${t('noDonor')}</p>`;
+}
+/* ---- কাউন্টডাউন ও পরবর্তী নামাজ ---- */
+function tick(){
+  let s=Math.floor((evTime-Date.now())/1000);
+  $('#count').innerHTML=s>0?[s/86400,s/3600%24,s/60%60,s%60].map((n,i)=>`<div class="bg-g text-au rounded-t-2xl rounded-b py-3"><b class="text-3xl">${num(Math.floor(n))}</b><div class="text-white text-xs">${t('units')[i]}</div></div>`).join(''):`<p class="col-span-4">${t('started')}</p>`;
+  const now=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit'});
+  const times=Object.values(D.prayerTimes); let n=times.findIndex(x=>x>now); if(n<0)n=0;
+  const show=x=>{const [h,m]=x.split(':').map(Number);return num(h%12||12).replace(/^[0০]/,'')+':'+num(m)};
+  $('#next').textContent=`${t('next')}: ${t('prayers')[n]} - ${show(times[n])}`;
+  $('#pray').innerHTML=times.map((x,i)=>`<tr class="border-b border-au/30 ${i==n?'bg-au/30 font-bold':''}"><td class="p-2">${t('prayers')[i]}</td><td class="p-2 text-right">${show(x)}</td></tr>`).join('');
+}
+/* ---- ভাষা অনুযায়ী পুরো পেজ তৈরি ---- */
+function render(){
+  document.documentElement.lang=lang; document.title=v('associationName');
+  $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $$('[data-v]').forEach(e=>e.textContent=v(e.dataset.v));
+  $$('[data-ph]').forEach(e=>e.placeholder=e.ariaLabel=t(e.dataset.ph));
+  $('#menu').innerHTML=['home','about','goals','notices','articles','batches','givers','donors','join','contact'].map(k=>`<a class="block py-2 text-xl font-bold border-b border-au/20" href="#${k}" onclick="menu.classList.add('hidden')">${t(k=='givers'?'giversT':k)}</a>`).join('');
+  $('#menu').insertAdjacentHTML('afterbegin',`<button class="block ml-auto text-3xl" onclick="menu.classList.add('hidden')">✕</button><b class="block mb-3 text-au">${v('associationName')}</b>`);
+  $('#fund').innerHTML=t('cats').map(c=>`<option>${c[0]}</option>`).join('');
+  $('#faq').innerHTML=t('faq').map(([q,a])=>`<details class="card !rounded-lg"><summary class="font-bold cursor-pointer">${q}</summary><p class="mt-2">${a}</p></details>`).join('');
+  $('#share').title=t('share');
+  $('#badge').textContent=`${t('est')} ${v('madrasaEstablished')} | ${t('assoc')} ${v('associationEstablished')}`;
+  $('#evInfo').textContent=evTime.toLocaleString(lang=='bn'?'bn-BD':'en-GB',{dateStyle:'full',timeStyle:'short',timeZone:'Asia/Dhaka'})+' | '+v('eventLocation');
+  const cards=a=>a.map(([h,p])=>`<div class="card"><h3 class="font-bold text-lg">${h}</h3><p>${p}</p></div>`).join('');
+  $('#goalBox').innerHTML=cards(t('g')); $('#cats').innerHTML=cards(t('cats'));
+  $('#batchBox').innerHTML=D.batchGroups.map(b=>`<div class="card text-center"><h3 class="font-bold mb-3">${loc(b.batch)}</h3>${btn(b.link,t('joinG'))}</div>`).join('');
+  const com=['president','secretary'].filter(k=>D[k+'Name']).map(k=>`<div class="card inline-block m-2"><b>${D[k+'Name']}</b><p>${t(k)}</p></div>`).join('');
+  $('#committee').innerHTML=(com?com:`<p>${t('noCommittee')}</p>`)+`<p class="mt-4">${btn(D.whatsappLink,t('wa'))}</p>`;
+  $('#pay').innerHTML=['bKash','nagad'].map(k=>`<p>${t(k.toLowerCase())}: <b>${D[k]||t('soon')}</b> ${D[k]?`<button class="btn" onclick="navigator.clipboard.writeText('${D[k]}').then(()=>this.textContent=t('copied'))">${t('copy')}</button>`:''}</p>`).join('');
+  $('#success').innerHTML=D.successfulAlumni.map(a=>`<div class="card text-center">${img(a.image,'w-24 h-24 rounded-full mx-auto mb-3')}<b>${a.name}</b><p>${loc(a.batch)} | ${a.profession}</p><p class="line-clamp-2 text-sm">${a.story}</p></div>`).join('');
+  $('#contactBox').innerHTML=`<p>${v('madrasaAddress')}</p><p>WhatsApp: <a href="${D.whatsappLink}">${D.whatsapp}</a></p><p>${t('call')}: <a href="tel:${D.phone}">${D.phone}</a></p>${D.email?`<p><a href="mailto:${D.email}">${D.email}</a></p>`:''}<p>${btn(D.facebook,'Facebook')} ${btn(D.youtube,'YouTube')}</p>`;
+  $('#progs').innerHTML=D.programs.map((p,i)=>`<div class="card !p-0 overflow-hidden shrink-0 snap-start w-[82%] sm:w-80">${img(p.image,'h-44')}<div class="p-4"><h3 class="font-bold text-lg">${p[lang][0]}</h3><p class="mb-3">${p[lang][1]}</p><button class="btn" onclick="preview(${i})">${t('more')}</button></div></div>`).join('');
+  // অনুদানদাতা ও মোট হিসাব (data.js থেকে)
+  const money=n=>'৳'+Number(n).toLocaleString(lang=='bn'?'bn-BD':'en-IN'), sum=a=>a.reduce((s,d)=>s+Number(d.amount),0);
+  $('#totals').innerHTML=`<p class="text-2xl font-bold text-au">${t('total')}: ${money(sum(D.donations))}</p>`+t('cats').map((c,i)=>`<p>${c[0]}: ${money(sum(D.donations.filter(d=>d.fund==i+1)))}</p>`).join('');
+  $('#givers-list').innerHTML=D.donations.map(d=>`<div class="card"><b class="text-lg">${d.name}</b><p>${loc(d.batch)} | ${d.profession}</p><p class="text-sm">${d.address}</p><p class="font-bold text-au mt-2">${money(d.amount)} <span class="text-sm">• ${t('cats')[d.fund-1]?.[0]||''}</span></p></div>`).join('')||`<p>${t('noGiver')}</p>`;
+  donors(); renderPosts(); tick();
+}
+function show(html){$('#body').innerHTML=html;$('#modal').showModal()}
+function preview(i){const p=D.programs[i];show(`${img(p.image,'aspect-video rounded mb-3')}<h3 class="text-xl font-bold">${p[lang][0]}</h3><p>${p[lang][2]}</p>`)}
+function theme(on){document.documentElement.classList.toggle('dark',on);$('#dark').textContent=on?'☀️':'🌙'}
+$('#dark').onclick=()=>{const on=!document.documentElement.classList.contains('dark');theme(on);set('dark',on?'1':'0')};
+$('#lang').onclick=()=>{lang=lang=='bn'?'en':'bn';set('lang',lang);render()};
+$('#menuBtn').onclick=()=>$('#menu').classList.toggle('hidden');
+$('#search').oninput=donors;
+$('#gform').href=D.googleFormLink;
+$('#evBtn').onclick=()=>wa(`${v('eventTitle')}: ${t('join_ev')}`);
+$('#helpBtn').onclick=()=>wa(t('help'));
+$('#giveBtn').onclick=()=>{ // রক্তদাতা ফর্ম: মতামত ফর্মের মতোই হোয়াটসঅ্যাপে যায়
+  $('#body').innerHTML=`<h3 class="font-bold mb-3">${t('give')}</h3><form id="bf" class="space-y-3">${['name','batch','blood','mobile'].map(k=>`<input class="inp" required placeholder="${t(k)}">`).join('')}<button class="btn w-full">${t('send')}</button></form>`;
+  $('#modal').showModal();
+};
+// সব ফর্ম এক জায়গা থেকে হোয়াটসঅ্যাপে পাঠানো
+document.addEventListener('submit',e=>{
+  e.preventDefault(); const f=e.target;
+  wa(`*${t(f.dataset.title||'give')}*\n`+[...f.querySelectorAll('select,input,textarea')].map(i=>`${i.placeholder}: ${i.value}`).join('\n'));
+});
+if(D.heroImage)$('#home').style.backgroundImage=`linear-gradient(#0B3D2Ed9,#0B3D2Ee6),url('${D.heroImage}')`;
+$('#gallery').innerHTML=D.gallery.map(s=>img(s,'aspect-square rounded-lg')).join('');
+$('#navLogo').src=$('#heroLogo').src=D.logo;
+// গ্যালারিতে ট্যাপ করলে বড় ছবি
+$$('#gallery>div').forEach(e=>{e.classList.add('cursor-pointer');e.onclick=()=>{const p=e.querySelector('img');if(p)show(`<img class="w-full clear-both" src="${p.src}" alt="">`)}});
+if(D.videoId){$('#video').classList.remove('hidden');$('#vd').innerHTML=`<iframe class="w-full h-full rounded-xl" src="https://www.youtube.com/embed/${D.videoId}" allowfullscreen></iframe>`}
+$('#splashLogo').src=D.logo; setTimeout(()=>{const s=$('#splash');if(s){s.style.opacity=0;setTimeout(()=>s.remove(),700)}},1800);
+$('#fab').href=D.whatsappLink;
+$('#share').onclick=()=>navigator.share?navigator.share({title:v('associationName'),url:location.href}).catch(()=>{}):wa(v('associationName')+' '+location.href);
+theme(get('dark')=='1'); render(); setInterval(tick,1000);
+load('notices','notice'); load('articles','article');
+</script>
+</body>
+</html>
