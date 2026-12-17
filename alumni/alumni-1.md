@@ -3,8 +3,8 @@ name: মোহাম্মদ ইব্রাহিম খলিল
 batch: ২০১৭
 profession: মাস্টার্সের শিক্ষার্থী (অর্থনীতি), কুমিল্লা বিশ্ববিদ্যালয়
 address: 
-writer: 
-image: 
+writer: Rasel Mahmud(Bhatija)
+image: ibrahim.jpg
 ---
 ## মেধা যখন পথ চেনে: মোহাম্মদ ইব্রাহিম খলিল
 
