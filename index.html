@@ -150,7 +150,7 @@ function renderPosts(){
 // ছবি, নাম, ব্যাচ, পেশা, ঠিকানা
 function info(a){
   return `${img(a.image,'w-48 h-48 rounded-2xl border-4 border-au mx-auto mb-3')}<h3 class="text-2xl font-bold">${a.name||''}</h3>
-  <p>${lang=='bn'?'ব্যাচ / পাশের সাল':'Batch'}: ${loc(a.batch||'')}</p><p>${lang=='bn'?'বর্তমান পেশা':'Profession'}: ${a.profession||''}</p><p>${lang=='bn'?'ঠিকানা':'Address'}: ${a.address||''}</p>`;
+  <p>${lang=='bn'?'ব্যাচ / পাশের সাল':'Batch'}: ${loc(a.batch||'')}</p><p>${lang=='bn'?'বর্তমান পেশা':'Profession'}: ${a.profession||''}</p>${a.address?`<p>${lang=='bn'?'ঠিকানা':'Address'}: ${a.address}</p>`:''}`;
 }
 function person(a){return `<a href="#alumni-${a.id||1}" class="card block text-center">${info(a)}<span class="btn mt-3">${t('read')}</span></a>`}
 /* ---- আর্টিকেলের আলাদা পেজ: ঠিকানা হয় #article-1 ---- */
@@ -164,7 +164,7 @@ function route(){
     page.classList.remove('hidden'); document.body.style.overflow='hidden';
     page.innerHTML=`<div class="sticky top-0 bg-g text-white border-b-2 border-au px-4 py-3"><a href="#${one?'alumni':'home'}" class="font-bold">← ${one?t('successT'):t('home')}</a></div>
     <div class="max-w-2xl mx-auto px-4 py-8">${one?`<div class="text-center">${info(one)}</div>
-    <p class="text-center text-au font-bold border-y border-au/40 py-2 my-5">${lang=='bn'?'লিখেছেন':'Written by'}: ${one.writer||''}</p>
+    ${one.writer?`<p class="text-center text-au font-bold border-y border-au/40 py-2 my-5">${lang=='bn'?'লিখেছেন':'Written by'}: ${one.writer}</p>`:''}
     <div class="leading-8 [&_p]:my-4 [&_h2]:mt-6">${marked.parse(one.body)}</div>`
     :`<h2>${t('successT')}</h2><div class="grid gap-5">${posts.alumni.map(person).join('')||`<p>${t('empty')}</p>`}</div>`}</div>`;
     page.scrollTop=0; return;
