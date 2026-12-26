@@ -72,7 +72,7 @@ h2{@apply text-2xl font-bold text-g dark:text-au text-center mb-6 after:block af
 <section id="donate" class="sec"><h2 data-t="donateT"></h2><div id="cats" class="grd"></div><div id="pay" class="text-center my-5 space-y-2"></div><p class="text-center"><button id="helpBtn" class="btn" data-t="help"></button></p></section>
 <section id="givers" class="sec"><h2 data-t="giversT"></h2><div id="totals" class="text-center mb-4"></div><div id="givers-list" class="grd"></div></section>
 <section id="donors" class="sec"><h2 data-t="donors"></h2><input id="search" class="inp mb-4" data-ph="search"><div id="donorBox" class="grd"></div><p class="text-center mt-4"><button id="giveBtn" class="btn" data-t="give"></button></p></section>
-<section class="sec"><h2 data-t="successT"></h2><div id="success" class="grd"></div><p class="text-center mt-5"><a id="allAlumni" class="btn" href="#alumni"></a></p></section>
+<section class="sec"><h2 data-t="successT"></h2><div id="success"></div><p class="text-center mt-5"><a id="allAlumni" class="btn" href="#alumni"></a></p></section>
 <section class="sec"><h2 data-t="galleryT"></h2><div id="gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></section>
 
 <section class="sec !max-w-2xl"><h2 data-t="faqT"></h2><div id="faq" class="space-y-3"></div></section>
@@ -144,13 +144,19 @@ function renderPosts(){
       <button class="btn mt-2">${t('read')}</button></article>`}).join('')||`<p>${t('empty')}</p>`;
   }
   // সফল যারা: প্রথম পাতায় ৩ জন
-  $('#success').innerHTML=posts.alumni.slice(0,3).map(person).join('');
+  $('#success').innerHTML=groups(3);
   route();
 }
 // ছবি, নাম, ব্যাচ, পেশা, ঠিকানা
 function info(a){
   return `${img(a.image,'w-48 h-48 rounded-2xl border-4 border-au mx-auto mb-3')}<h3 class="text-2xl font-bold">${a.name||''}</h3>
   <p>${lang=='bn'?'ব্যাচ / পাশের সাল':'Batch'}: ${loc(a.batch||'')}</p><p>${lang=='bn'?'বর্তমান পেশা':'Profession'}: ${a.profession||''}</p>${a.address?`<p>${lang=='bn'?'ঠিকানা':'Address'}: ${a.address}</p>`:''}`;
+}
+// দুই সেকশনের তালিকা। section: campus বা career (না লিখলে campus)
+function groups(n){
+  return [['campus','campusT'],['career','careerT']].map(([k,title])=>{
+    const l=posts.alumni.filter(a=>(a.section||'campus')==k).slice(0,n).map(person).join('');
+    return `<h3 class="text-xl font-bold text-g dark:text-au text-center mt-8 mb-4">${t(title)}</h3><div class="grd">${l||`<p class="col-span-full text-center">${t('empty')}</p>`}</div>`}).join('');
 }
 function person(a){return `<a href="#alumni-${a.id||1}" class="card block text-center">${info(a)}<span class="btn mt-3">${t('read')}</span></a>`}
 /* ---- আর্টিকেলের আলাদা পেজ: ঠিকানা হয় #article-1 ---- */
@@ -166,7 +172,7 @@ function route(){
     <div class="max-w-2xl mx-auto px-4 py-8">${one?`<div class="text-center">${info(one)}</div>
     ${one.writer?`<p class="text-center text-au font-bold border-y border-au/40 py-2 my-5">${lang=='bn'?'লিখেছেন':'Written by'}: ${one.writer}</p>`:''}
     <div class="leading-8 [&_p]:my-4 [&_h2]:mt-6">${marked.parse(one.body)}</div>`
-    :`<h2>${t('successT')}</h2><div class="grid gap-5">${posts.alumni.map(person).join('')||`<p>${t('empty')}</p>`}</div>`}</div>`;
+    :`<h2>${t('successT')}</h2>${groups(99)}`}</div>`;
     page.scrollTop=0; return;
   }
   if(!p)return;
