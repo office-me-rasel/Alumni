@@ -46,7 +46,7 @@ const siteData = {
       committeeT:"কমিটি", noCommittee:"কমিটি এখনো তৈরি করা হয়নি। সদস্য সংগ্রহ চলছে।", president:"সভাপতি", secretary:"সাধারণ সম্পাদক", wa:"হোয়াটসঅ্যাপে যোগাযোগ",
       donateT:"মাদ্রাসা ও অসহায় ছাত্রদের পাশে দাঁড়ান", cats:[["যাকাত","হকদার ছাত্রদের জন্য।"],["সাধারণ দান","মাদ্রাসার প্রয়োজনে।"],["ছাত্র বৃত্তি","মেধাবীদের পড়ার সহায়তা।"]], bkash:"বিকাশ", nagad:"নগদ", copy:"কপি", copied:"কপি হয়েছে", soon:"শীঘ্রই যোগ হবে", help:"আমি সাহায্য করতে চাই",
       search:"ব্লাড গ্রুপ লিখুন, যেমন O+", call:"ফোন", give:"আমি রক্ত দিতে চাই", noDonor:"এই গ্রুপের দাতা পাওয়া যায়নি।", blood:"ব্লাড গ্রুপ",
-      successT:"সফল যারা", galleryT:"গ্যালারি", gform:"Google Form পূরণ করুন", waForm:"অথবা হোয়াটসঅ্যাপে আবেদন করুন",
+      successT:"অগ্রজদের গল্প", galleryT:"গ্যালারি", gform:"Google Form পূরণ করুন", waForm:"অথবা হোয়াটসঅ্যাপে আবেদন করুন",
       name:"নাম", batch:"ব্যাচ / পাশের সাল", batchOpt:"ব্যাচ (ঐচ্ছিক)", mobile:"মোবাইল", job:"পেশা / ঠিকানা", send:"হোয়াটসঅ্যাপে পাঠান",
       feedbackT:"মতামত জানান", opinion:"মতামত / পরামর্শ", important:"আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ"
     },
@@ -61,7 +61,7 @@ const siteData = {
       committeeT:"Committee", noCommittee:"The committee has not been formed yet. Membership drive is ongoing.", president:"President", secretary:"General Secretary", wa:"Contact on WhatsApp",
       donateT:"Stand beside the madrasa and students in need", cats:[["Zakat","For eligible students."],["General donation","For madrasa needs."],["Student scholarship","Support for bright students."]], bkash:"bKash", nagad:"Nagad", copy:"Copy", copied:"Copied", soon:"Coming soon", help:"I want to help",
       search:"Type a blood group, e.g. O+", call:"Call", give:"I want to donate blood", noDonor:"No donor found for this group.", blood:"Blood group",
-      successT:"Successful Alumni", galleryT:"Gallery", gform:"Fill in the Google Form", waForm:"Or apply on WhatsApp",
+      successT:"Seniors' Stories", galleryT:"Gallery", gform:"Fill in the Google Form", waForm:"Or apply on WhatsApp",
       name:"Name", batch:"Batch / passing year", batchOpt:"Batch (optional)", mobile:"Mobile", job:"Profession / address", send:"Send on WhatsApp",
       feedbackT:"Share your opinion", opinion:"Opinion / suggestion", important:"Your opinion matters to us"
     }
@@ -98,3 +98,9 @@ siteData.donations = [
 // হিরো অংশের নামের দ্বিতীয় লাইন
 siteData.translations.bn.assocFull = "অ্যালামনাই অ্যাসোসিয়েশন";
 siteData.translations.en.assocFull = "Alumni Association";
+
+// ===== অগ্রজদের গল্পের দুই সেকশনের নাম =====
+siteData.translations.bn.campusT = "ক্যাম্পাসের আলো";
+siteData.translations.bn.careerT = "কর্মক্ষেত্রে সফল যারা";
+siteData.translations.en.campusT = "Light of the Campus";
+siteData.translations.en.careerT = "Successful in Careers";
